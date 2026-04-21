@@ -1,37 +1,46 @@
 class Tic_Tac_ToeApp {
 
-    // Method to validate the move
-    public static boolean isValidMove(char[][] board, int row, int col) {
+    // Method to update the board
+    public static boolean updateBoard(char[][] board, int row, int col, char symbol) {
 
-        // Boundary checking (0–2)
-        if (row < 0 || row > 2 || col < 0 || col > 2) {
-            return false;
-        }
-
-        // Check if cell is empty
+        // Defensive check (optional if UC5 already handled)
         if (board[row][col] != ' ') {
-            return false;
+            return false; // cell already occupied
         }
 
-        return true; // Move is valid
+        board[row][col] = symbol;  // State update
+        return true;
+    }
+
+    // Utility to print board (for testing)
+    public static void printBoard(char[][] board) {
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                System.out.print(board[i][j] + " ");
+            }
+            System.out.println();
+        }
     }
 
     public static void main(String[] args) {
 
-        // Sample 3x3 board initialized with empty spaces
         char[][] board = {
             {' ', ' ', ' '},
-            {' ', 'X', ' '},
+            {' ', ' ', ' '},
             {' ', ' ', ' '}
         };
 
-        int row = 1;
-        int col = 1;
+        int row = 0, col = 2;
+        char symbol = 'X';
 
-        if (isValidMove(board, row, col)) {
-            System.out.println("Valid Move");
+        boolean updated = updateBoard(board, row, col, symbol);
+
+        if (updated) {
+            System.out.println("Board updated successfully");
         } else {
-            System.out.println("Invalid Move");
+            System.out.println("Update failed");
         }
+
+        printBoard(board);
     }
 }
