@@ -29,9 +29,9 @@ class Tic_Tac_ToeApp {
         int col = 1;
 
         if (isValidMove(board, row, col)) {
-            System.out.println("Valid Move ✅");
+            System.out.println("Valid Move");
         } else {
-            System.out.println("Invalid Move ❌");
+            System.out.println("Invalid Move");
         }
     }
 }
