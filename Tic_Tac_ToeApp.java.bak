@@ -1,26 +1,48 @@
-public class TicTacToe {
+public class Tic_Tac_ToeApp {
     public static void main(String[] args) {
-        // 1. Create a 3x3 2D array of characters
+        // --- 1. BOARD REPRESENTATION ---
         char[][] board = new char[3][3];
 
-        // 2. Initialization Logic
-        // Use nested loops to fill the board with '-'
-        for (int i = 0; i < 3; i++) { // Row loop
-            for (int j = 0; j < 3; j++) { // Column loop
+        // --- 2. INITIALIZATION LOGIC ---
+        // Fill the 2D array with '-' placeholders
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
                 board[i][j] = '-';
             }
         }
 
-        // 3. Display Logic
-        // Print the board to the console in a readable format
-        System.out.println("Current Game Board:");
+        // --- 3. RANDOM TOSS & ROLE ASSIGNMENT ---
+        Random rand = new Random();
+        String player1Symbol, player2Symbol;
+        String currentPlayer;
+
+        // 0 = Player 1 starts, 1 = Player 2 starts
+        int tossResult = rand.nextInt(2);
+
+        if (tossResult == 0) {
+            currentPlayer = "Player 1";
+            player1Symbol = "X";
+            player2Symbol = "O";
+        } else {
+            currentPlayer = "Player 2";
+            player1Symbol = "O";
+            player2Symbol = "X";
+        }
+
+        // --- 4. OUTPUT / DISPLAY ---
+        System.out.println("Welcome to Tic-Tac-Toe!");
+        System.out.println("-----------------------");
+        System.out.println("Toss result: " + currentPlayer + " starts the game.");
+        System.out.println("Player 1: " + player1Symbol);
+        System.out.println("Player 2: " + player2Symbol);
+        System.out.println("\nInitial Board Layout:");
+
+        // Print the board using nested loops
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
-                // Print the character followed by a space
                 System.out.print(board[i][j] + " ");
             }
-            // After each row is printed, move to the next line
-            System.out.println();
+            System.out.println(); // New line after each row
         }
     }
 }

@@ -1,26 +1,39 @@
-public class Tic_Tac_ToeApp {
+import java.util.Random;
+
+class Tic_Tac_ToeApp {
+
+    // Game state variables
+    static String currentPlayer;
+    static char player1Symbol;
+    static char player2Symbol;
+
     public static void main(String[] args) {
-        // 1. Create a 3x3 2D array of characters
-        char[][] board = new char[3][3];
 
-        // 2. Initialization Logic
-        // Use nested loops to fill the board with '-'
-        for (int i = 0; i < 3; i++) { // Row loop
-            for (int j = 0; j < 3; j++) { // Column loop
-                board[i][j] = '-';
-            }
+        Random random = new Random();
+
+        System.out.println("Game Started...");
+
+        // Random toss (0 or 1)
+        int toss = random.nextInt(2);
+
+        // Conditional logic to assign starting player and symbols
+        if (toss == 0) {
+            currentPlayer = "Player 1";
+            player1Symbol = 'X';
+            player2Symbol = 'O';
+        } else {
+            currentPlayer = "Player 2";
+            player2Symbol = 'X';
+            player1Symbol = 'O';
         }
 
-        // 3. Display Logic
-        // Print the board to the console in a readable format
-        System.out.println("Current Game Board:");
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                // Print the character followed by a space
-                System.out.print(board[i][j] + " ");
-            }
-            // After each row is printed, move to the next line
-            System.out.println();
-        }
+        // Display results
+        System.out.println("Toss Result: " + toss);
+        System.out.println(currentPlayer + " will start first!");
+        System.out.println("Player 1 Symbol: " + player1Symbol);
+        System.out.println("Player 2 Symbol: " + player2Symbol);
+
+        // Stored state for further gameplay
+        System.out.println("Current Player: " + currentPlayer);
     }
 }
