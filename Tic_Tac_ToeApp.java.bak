@@ -36,9 +36,9 @@ class Tic_Tac_ToeApp {
         boolean updated = updateBoard(board, row, col, symbol);
 
         if (updated) {
-            System.out.println("Board updated successfully ✅");
+            System.out.println("Board updated successfully");
         } else {
-            System.out.println("Update failed ❌");
+            System.out.println("Update failed");
         }
 
         printBoard(board);
