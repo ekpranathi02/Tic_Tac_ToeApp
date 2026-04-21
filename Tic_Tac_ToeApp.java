@@ -1,26 +1,37 @@
 class Tic_Tac_ToeApp {
 
-    // Utility method to convert slot to row & column
-    public static int[] convertToIndex(int slot) {
+    // Method to validate the move
+    public static boolean isValidMove(char[][] board, int row, int col) {
 
-        // Convert to zero-based index
-        int index = slot - 1;
+        // Boundary checking (0–2)
+        if (row < 0 || row > 2 || col < 0 || col > 2) {
+            return false;
+        }
 
-        // Calculate row and column
-        int row = index / 3;   // Division
-        int col = index % 3;   // Modulo
+        // Check if cell is empty
+        if (board[row][col] != ' ') {
+            return false;
+        }
 
-        return new int[]{row, col};
+        return true; // Move is valid
     }
 
     public static void main(String[] args) {
 
-        int slot = 5; // Example input
+        // Sample 3x3 board initialized with empty spaces
+        char[][] board = {
+            {' ', ' ', ' '},
+            {' ', 'X', ' '},
+            {' ', ' ', ' '}
+        };
 
-        int[] position = convertToIndex(slot);
+        int row = 1;
+        int col = 1;
 
-        System.out.println("Slot: " + slot);
-        System.out.println("Row: " + position[0]);
-        System.out.println("Column: " + position[1]);
+        if (isValidMove(board, row, col)) {
+            System.out.println("Valid Move ✅");
+        } else {
+            System.out.println("Invalid Move ❌");
+        }
     }
 }
