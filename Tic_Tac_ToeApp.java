@@ -1,52 +1,34 @@
 class Tic_Tac_ToeApp {
 
-    // Method to check if a player has won
-    public static boolean checkWinner(char[][] board, char symbol) {
+    // Method to check if game is a draw
+    public static boolean isDraw(char[][] board) {
 
-        // Check rows
+        // Traverse entire board
         for (int i = 0; i < 3; i++) {
-            if (board[i][0] == symbol &&
-                board[i][1] == symbol &&
-                board[i][2] == symbol) {
-                return true;
+            for (int j = 0; j < 3; j++) {
+
+                // If any cell is empty → not a draw
+                if (board[i][j] == ' ') {
+                    return false;
+                }
             }
         }
 
-        // Check columns
-        for (int i = 0; i < 3; i++) {
-            if (board[0][i] == symbol &&
-                board[1][i] == symbol &&
-                board[2][i] == symbol) {
-                return true;
-            }
-        }
-
-        // Check diagonals
-        if ((board[0][0] == symbol &&
-             board[1][1] == symbol &&
-             board[2][2] == symbol) ||
-
-            (board[0][2] == symbol &&
-             board[1][1] == symbol &&
-             board[2][0] == symbol)) {
-            return true;
-        }
-
-        return false; // No win found
+        return true; // No empty cells → draw
     }
 
     public static void main(String[] args) {
 
         char[][] board = {
-            {'X', 'X', 'X'},
-            {'O', ' ', 'O'},
-            {' ', ' ', ' '}
+            {'X', 'O', 'X'},
+            {'X', 'O', 'O'},
+            {'O', 'X', 'X'}
         };
 
-        if (checkWinner(board, 'X')) {
-            System.out.println("Player X wins!");
+        if (isDraw(board)) {
+            System.out.println("Game is a draw!");
         } else {
-            System.out.println("No winner yet.");
+            System.out.println("Moves still possible.");
         }
     }
 }
